@@ -1,0 +1,140 @@
+{
+  "id": "com.debman.mattermost-finglish",
+  "name": "Finglish",
+  "description": "Converts Finglish on a reader’s emoji reaction in conversations the bot belongs to.",
+  "version": "0.5.0",
+  "min_server_version": "10.11.0",
+  "server": {
+    "executables": {
+      "linux-amd64": "server/dist/plugin-linux-amd64",
+      "linux-arm64": "server/dist/plugin-linux-arm64"
+    }
+  },
+  "settings_schema": {
+    "header": "The bot must already be a member of the public channel, private channel, direct message or group message. It never joins conversations automatically.",
+    "settings": [
+      {
+        "key": "AllAuthors",
+        "display_name": "All authors",
+        "type": "bool",
+        "help_text": "Allow any author in the selected scope except the Finglish bot itself. When off, only the configured User ID is eligible.",
+        "default": true
+      },
+      {
+        "key": "TargetUserID",
+        "display_name": "Opted-in Mattermost User ID",
+        "type": "text",
+        "help_text": "Used only when All authors is off. Enter a 26-character User ID, not a username. Leave empty to disable replies in scoped mode.",
+        "default": ""
+      },
+      {
+        "key": "AllChannels",
+        "display_name": "All channels with the bot",
+        "type": "bool",
+        "help_text": "Include public and private channels, bot DMs, and group messages where the bot is already a member. The plugin never adds the bot to conversations. When off, only the configured Channel ID is eligible.",
+        "default": true
+      },
+      {
+        "key": "ChannelID",
+        "display_name": "Mattermost Channel ID",
+        "type": "text",
+        "help_text": "Used only when All channels with the bot is off. Enter one 26-character Channel ID. Leave empty to disable replies in scoped mode.",
+        "default": ""
+      },
+      {
+        "key": "TriggerEmoji",
+        "display_name": "Trigger Emoji",
+        "type": "text",
+        "help_text": "Mattermost emoji name or shortcode, such as globe_with_meridians (🌐) or :eyes:. An empty value defaults to 🌐.",
+        "default": "globe_with_meridians"
+      },
+      {
+        "key": "AllowPublicChannels",
+        "display_name": "Allow public channels",
+        "type": "bool",
+        "help_text": "Allow conversion in public channels where the bot is a member.",
+        "default": true
+      },
+      {
+        "key": "AllowPrivateChannels",
+        "display_name": "Allow private channels",
+        "type": "bool",
+        "help_text": "Allow conversion in private channels where the bot is a member.",
+        "default": true
+      },
+      {
+        "key": "AllowDirectMessages",
+        "display_name": "Allow direct messages",
+        "type": "bool",
+        "help_text": "Allow conversion in a one-to-one DM with the bot. The human can react to their own post in that DM.",
+        "default": true
+      },
+      {
+        "key": "AllowGroupMessages",
+        "display_name": "Allow group messages",
+        "type": "bool",
+        "help_text": "Allow conversion in group messages that already include the bot.",
+        "default": true
+      },
+      {
+        "key": "TranslatorMode",
+        "display_name": "Translator",
+        "type": "dropdown",
+        "help_text": "Built-in keeps text on Mattermost. Third-party API sends eligible message text to the configured provider in enabled conversation types. Public and private channels are on by default in API mode. Enable only where users have agreed to sharing text.",
+        "default": "builtin",
+        "options": [
+          {
+            "display_name": "Built-in (local)",
+            "value": "builtin"
+          },
+          {
+            "display_name": "Third-party API",
+            "value": "api"
+          }
+        ]
+      },
+      {
+        "key": "APIEndpoint",
+        "display_name": "API endpoint",
+        "type": "text",
+        "help_text": "Public HTTPS URL for a Syavash-compatible form endpoint. No cookies or credentials are sent.",
+        "default": "http://syavash.com/portal/modules/pinglish2farsi/convertor.php?lang=fa"
+      },
+      {
+        "key": "AllowInsecureHTTP",
+        "display_name": "Allow insecure HTTP",
+        "type": "bool",
+        "help_text": "Off by default. Enable only for an HTTP-only provider if you accept that message text in enabled API conversation types travels unencrypted.",
+        "default": false
+      },
+      {
+        "key": "APIAllowPublicChannels",
+        "display_name": "Use API in public channels",
+        "type": "bool",
+        "default": true,
+        "help_text": "Applies only when Third-party API is selected. If off, Finglish explains this and uses the built-in translator when possible."
+      },
+      {
+        "key": "APIAllowPrivateChannels",
+        "display_name": "Use API in private channels",
+        "type": "bool",
+        "default": true,
+        "help_text": "Applies only when Third-party API is selected. If off, Finglish explains this and uses the built-in translator when possible."
+      },
+      {
+        "key": "APIAllowDirectMessages",
+        "display_name": "Use API in direct messages",
+        "type": "bool",
+        "default": false,
+        "help_text": "Applies only when Third-party API is selected. If off, Finglish explains this and uses the built-in translator when possible."
+      },
+      {
+        "key": "APIAllowGroupMessages",
+        "display_name": "Use API in group messages",
+        "type": "bool",
+        "default": false,
+        "help_text": "Applies only when Third-party API is selected. If off, Finglish explains this and uses the built-in translator when possible."
+      }
+    ]
+  }
+}
